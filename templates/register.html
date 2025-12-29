@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenGuesser Scorer - Rejestracja</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container mt-5">
+        <h1 class="text-center mb-4">🌍 OpenGuesser Scorer</h1>
+        <h2 class="text-center mb-4">Rejestracja Graczy</h2>
+        
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ 'danger' if category == 'error' else 'success' }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Dodaj Gracza</h3>
+                    </div>
+                    <div class="card-body">
+                        <form method="POST" action="{{ url_for('add_player') }}">
+                            <div class="mb-3">
+                                <label for="name" class="form-label">Imię:</label>
+                                <input type="text" class="form-control" id="name" name="name" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="number" class="form-label">Numer (opcjonalnie):</label>
+                                <input type="text" class="form-control" id="number" name="number">
+                            </div>
+                            <div class="mb-3">
+                                <label for="color" class="form-label">Kolor:</label>
+                                <input type="color" class="form-control form-control-color" id="color" name="color" value="#1f6aa5">
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">Dodaj Gracza</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Zarejestrowani Gracze ({{ players|length }})</h3>
+                    </div>
+                    <div class="card-body">
+                        {% if players %}
+                            <table class="table table-dark table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Kolor</th>
+                                        <th>Gracz</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for player in players %}
+                                        <tr>
+                                            <td>
+                                                <span class="color-badge" style="background-color: {{ player.color }};"></span>
+                                            </td>
+                                            <td>
+                                                {% if player.number %}#{{ player.number }} {% endif %}{{ player.name }}
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        {% else %}
+                            <p class="text-muted">Brak zarejestrowanych graczy</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        {% if players %}
+            <div class="text-center mt-4">
+                <form method="POST" action="{{ url_for('start_tournament') }}">
+                    <button type="submit" class="btn btn-success btn-lg">🏆 Rozpocznij Mistrzostwa</button>
+                </form>
+            </div>
+        {% endif %}
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

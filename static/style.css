@@ -1,0 +1,137 @@
+/* Dark theme styling for OpenGuesser Scorer */
+
+body {
+    background-color: #1a1a1a;
+    color: #ffffff;
+    font-family: 'Roboto', 'Segoe UI', sans-serif;
+}
+
+h1, h2, h3, h4 {
+    color: #ffffff;
+}
+
+.card {
+    background-color: #2b2b2b;
+    border: 1px solid #444;
+    color: #ffffff;
+}
+
+.card-header {
+    background-color: #333;
+    border-bottom: 1px solid #444;
+    color: #ffffff;
+}
+
+.table-dark {
+    background-color: #2b2b2b;
+    color: #ffffff;
+}
+
+.table-dark th {
+    background-color: #333;
+    border-color: #444;
+}
+
+.table-dark td {
+    border-color: #444;
+}
+
+.table-striped tbody tr:nth-of-type(odd) {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.form-control, .form-select {
+    background-color: #333;
+    border-color: #555;
+    color: #ffffff;
+}
+
+.form-control:focus, .form-select:focus {
+    background-color: #3a3a3a;
+    border-color: #1f6aa5;
+    color: #ffffff;
+}
+
+.form-control::placeholder {
+    color: #888;
+}
+
+.btn-primary {
+    background-color: #1976d2;
+    border-color: #1976d2;
+}
+
+.btn-primary:hover {
+    background-color: #1565c0;
+    border-color: #1565c0;
+}
+
+.btn-success {
+    background-color: #2e7d32;
+    border-color: #2e7d32;
+}
+
+.btn-success:hover {
+    background-color: #1b5e20;
+    border-color: #1b5e20;
+}
+
+.btn-secondary {
+    background-color: #757575;
+    border-color: #757575;
+}
+
+.btn-secondary:hover {
+    background-color: #616161;
+    border-color: #616161;
+}
+
+.color-badge {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    margin-right: 8px;
+    vertical-align: middle;
+}
+
+.color-badge-large {
+    display: inline-block;
+    width: 30px;
+    height: 30px;
+    border-radius: 4px;
+}
+
+.text-muted {
+    color: #888 !important;
+}
+
+.alert {
+    border-radius: 8px;
+}
+
+.table-warning {
+    background-color: rgba(255, 193, 7, 0.2) !important;
+}
+
+.table-warning td {
+    font-weight: bold;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #2b2b2b;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #555;
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #777;
+}
